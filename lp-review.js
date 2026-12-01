@@ -737,6 +737,10 @@
     });
   }
   function renderBoard(host, idx) {
+    /* 같은 게시판 화면 파일을 쓰는 다른 게시판(문의하기 등)에서는 표시하지 않음 */
+    var want = host.getAttribute('data-board') || NATIVE_BOARD || '4';
+    var bm = location.search.match(/[?&]board_no=(\d+)/) || location.pathname.match(/\/board\/[^\/]+\/(\d+)\/?/) || location.pathname.match(/\/article\/[^\/]+\/(\d+)\//);
+    if (!INLINE && bm && bm[1] !== String(want)) { host.innerHTML = ''; host.style.display = 'none'; return Promise.resolve(); }
     host.classList.add('lpr');
     host.innerHTML = '<div class="lpr-loading">리뷰를 불러오는 중…</div>';
     var products = (idx.products || []).filter(function (p) { return !p.hideOnBoard; });
@@ -849,7 +853,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.3' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.4' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
