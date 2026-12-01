@@ -4,6 +4,7 @@
  *   <div class="lp-review" data-type="badge"></div>    상품 상단 별점·리뷰수
  *   <span class="lp-review" data-type="count"></span>  리뷰 수 숫자만 (탭 제목 등)
  *   <div class="lp-review" data-type="product"></div>  상세 하단 리뷰 섹션
+ *   <div class="lp-review" data-type="best"></div>     BEST 리뷰 슬라이드만
  *   <div class="lp-review" data-type="board"></div>    전체 리뷰 게시판
  *   + 스크립트 1줄: https://아이디.github.io/저장소/lp-review.js (defer)
  * 옵션: data-product="상품ID" (자동 인식 대신 지정), 스크립트 태그 data-base="데이터 경로"
@@ -576,6 +577,25 @@
       draw();
     });
   }
+  function renderBest(host, idx) {
+    var p = findProduct(idx, host);
+    host.classList.add('lpr');
+    if (!p) { host.innerHTML = ''; return Promise.resolve(); }
+    return loadFor(idx, p).then(function (raw) {
+      var all = visible(raw);
+      var list = bestList(all);
+      if (list.length < 4) {
+        var extra = sortList(all.filter(function (r) { return !r.best && r.photos && r.photos.length && r.rating >= 4; }), 'recommend');
+        list = list.concat(extra.slice(0, 12 - list.length));
+      }
+      host.innerHTML = '';
+      if (!list.length) return;
+      var title = host.getAttribute('data-title');
+      var sec = el('<div class="lpr-sec"><h3 class="lpr-h">' + esc(title || 'BEST REVIEW') + ' <small>' + esc(host.getAttribute('data-subtitle') || '고객님들의 소중한 리뷰') + '</small></h3></div>');
+      sec.appendChild(carousel(list, function () { return null; }, false, {}));
+      host.appendChild(sec);
+    });
+  }
   function renderBoard(host, idx) {
     host.classList.add('lpr');
     host.innerHTML = '<div class="lpr-loading">리뷰를 불러오는 중…</div>';
@@ -663,18 +683,18 @@
     loadIndex().then(function (idx) {
       [].forEach.call(hosts, function (h) {
         var type = h.getAttribute('data-type') || 'product';
-        var fn = { badge: renderBadge, count: renderCount, product: renderProduct, board: renderBoard }[type];
+        var fn = { badge: renderBadge, count: renderCount, product: renderProduct, best: renderBest, board: renderBoard }[type];
         if (!fn) return;
         if (h.style.getPropertyValue('--lpr-c') === '') h.style.setProperty('--lpr-c', h.getAttribute('data-color') || BRAND);
         fn(h, idx).catch(function (err) {
           if (window.console) console.warn('[LP Review]', err);
-          if (type === 'product' || type === 'board') h.innerHTML = '';
+          if (type === 'product' || type === 'board' || type === 'best') h.innerHTML = '';
         });
       });
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.1.0' };
+  window.LPReview = { __loaded: true, init: init, version: '1.2.0' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
