@@ -1,5 +1,5 @@
 {
- "updated": 1796091073849,
+ "updated": 1796092071312,
  "products": [
   {
    "id": "ca8860",
@@ -7,7 +7,9 @@
    "cafe24No": [
     "71"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6707646551"
+   ],
    "keywords": [
     "CA8860"
    ],
@@ -20,7 +22,9 @@
    "cafe24No": [
     "112"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "11829299102"
+   ],
    "keywords": [
     "OVELO1957",
     "OVELO",
@@ -35,7 +39,9 @@
    "cafe24No": [
     "73"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "8134174141"
+   ],
    "keywords": [
     "플리에",
     "plie"
@@ -49,7 +55,9 @@
    "cafe24No": [
     "122"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "5077771754"
+   ],
    "keywords": [
     "MST004"
    ],
@@ -62,7 +70,9 @@
    "cafe24No": [
     "74"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "7503666423"
+   ],
    "keywords": [
     "4A40",
     "4A80"
@@ -76,7 +86,9 @@
    "cafe24No": [
     "94"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6592360502"
+   ],
    "keywords": [
     "KCS315"
    ],
@@ -89,7 +101,9 @@
    "cafe24No": [
     "93"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6592352374"
+   ],
    "keywords": [
     "N501"
    ],
@@ -102,7 +116,9 @@
    "cafe24No": [
     "91"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6592320636"
+   ],
    "keywords": [
     "N플러스W"
    ],
@@ -115,10 +131,12 @@
    "cafe24No": [
     "72"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "9522291237"
+   ],
    "keywords": [
     "TAGI",
-    "타"
+    "타기"
    ],
    "thumb": "",
    "url": "https://lifepacking.co.kr/product/%EB%A1%A4%EB%A0%88%EC%9D%B4%ED%84%B0-%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-tagi/72/category/29/display/1/"
@@ -129,12 +147,17 @@
    "cafe24No": [
     "79"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6152557282"
+   ],
    "keywords": [
     "SP300NG"
    ],
    "thumb": "",
-   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp300ng%EC%B2%B4%ED%81%AC/79/category/29/display/1/"
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp300ng%EC%B2%B4%ED%81%AC/79/category/29/display/1/",
+   "include": [
+    "silvercar5"
+   ]
   },
   {
    "id": "sp300",
@@ -147,7 +170,10 @@
     "SP300"
    ],
    "thumb": "",
-   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp300/78/category/29/display/1/"
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp300/78/category/29/display/1/",
+   "include": [
+    "silvercar5"
+   ]
   },
   {
    "id": "m300s",
@@ -155,7 +181,9 @@
    "cafe24No": [
     "85"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6130582118"
+   ],
    "keywords": [
     "M300(S)"
    ],
@@ -173,7 +201,10 @@
     "SP500"
    ],
    "thumb": "",
-   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp500/83/category/29/display/1/"
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-sp500/83/category/29/display/1/",
+   "include": [
+    "silvercar5"
+   ]
   },
   {
    "id": "cm003",
@@ -181,12 +212,17 @@
    "cafe24No": [
     "82"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6195452084"
+   ],
    "keywords": [
     "CM003"
    ],
    "thumb": "",
-   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-cm003/82/category/29/display/1/"
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-cm003/82/category/29/display/1/",
+   "include": [
+    "silvercar5"
+   ]
   },
   {
    "id": "m300",
@@ -199,7 +235,10 @@
     "M300"
    ],
    "thumb": "",
-   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-m300/81/category/29/display/1/"
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-m300/81/category/29/display/1/",
+   "include": [
+    "silvercar5"
+   ]
   },
   {
    "id": "kcs317",
@@ -220,7 +259,9 @@
    "cafe24No": [
     "86"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6784209142"
+   ],
    "keywords": [
     "KCS303"
    ],
@@ -246,7 +287,9 @@
    "cafe24No": [
     "124"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "5312997617"
+   ],
    "keywords": [
     "MSW200"
    ],
@@ -257,7 +300,7 @@
    "id": "kcs202",
    "name": "노인워커 1단 워커 KCS202",
    "cafe24No": [
-    "29"
+    "95"
    ],
    "naverNo": [],
    "keywords": [
@@ -285,7 +328,9 @@
    "cafe24No": [
     "29"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "5079847069"
+   ],
    "keywords": [
     "ST100"
    ],
@@ -298,7 +343,9 @@
    "cafe24No": [
     "76"
    ],
-   "naverNo": [],
+   "naverNo": [
+    "6454095735"
+   ],
    "keywords": [
     "WB003"
    ],
@@ -317,6 +364,17 @@
    ],
    "thumb": "",
    "url": "https://lifepacking.co.kr/product/%EC%A0%91%EC%9D%B4%EC%8B%9D%EC%A7%80%ED%8C%A1%EC%9D%B4-b67/121/category/29/display/1/"
+  },
+  {
+   "id": "silvercar5",
+   "name": "실버카 시리즈 (SP300·M300·SP500·CM003·SP300NG)",
+   "cafe24No": [],
+   "naverNo": [
+    "4994274766"
+   ],
+   "keywords": [],
+   "thumb": "",
+   "url": ""
   }
  ]
 }
