@@ -1,5 +1,5 @@
 {
- "updated": 1796084714652,
+ "updated": 1796085027219,
  "products": [
   {
    "id": "ca8860",
@@ -28,6 +28,20 @@
    ],
    "thumb": "",
    "url": "https://lifepacking.co.kr/product/%EB%9D%BC%EC%9D%B4%ED%94%84%ED%8C%A8%ED%82%B9-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%A1%A4%EB%A0%88%EC%9D%B4%ED%84%B0-ovelo1957/112/category/44/display/1/"
+  },
+  {
+   "id": "plie",
+   "name": "성인용보행기 플리에",
+   "cafe24No": [
+    "73"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "플리에",
+    "plie"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EC%84%B1%EC%9D%B8%EC%9A%A9%EB%B3%B4%ED%96%89%EA%B8%B0-%ED%94%8C%EB%A6%AC%EC%97%90/73/category/45/display/2/?icid=PRODUCT_LIST.product_listrecommend"
   }
  ]
 }
