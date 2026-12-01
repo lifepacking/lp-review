@@ -683,14 +683,14 @@
     for (var i = 0; i < list.length; i++) if ((list[i].cafe24No || []).map(String).indexOf(String(no)) > -1) return list[i];
     return null;
   }
-  function renderListCounts(idx) {
-    var els = document.querySelectorAll('.snap_review_count[snap_item_id], [data-lp-count]');
+  function renderListCounts(idx, onlyNew) {
+    var els = document.querySelectorAll(onlyNew ? '.snap_review_count[snap_item_id]' : '.snap_review_count[snap_item_id], [data-lp-count]');
     if (!els.length) return;
     var need = {};
     [].forEach.call(els, function (e) { var no = e.getAttribute('data-lp-count') || e.getAttribute('snap_item_id'); if (no) (need[no] = need[no] || []).push(e); });
     Object.keys(need).forEach(function (no) {
       var p = productByNo(idx, no);
-      var set = function (n) { need[no].forEach(function (e) { e.classList.remove('snap_review_count', 'noset'); e.removeAttribute('snap_item_id'); e.setAttribute('data-lp-count', no); e.textContent = fmtNum(n); }); };
+      var set = function (n) { need[no].forEach(function (e) { e.classList.remove('snap_review_count', 'noset'); e.removeAttribute('snap_item_id'); e.setAttribute('data-lp-count', no); if (e.textContent !== fmtNum(n)) e.textContent = fmtNum(n); }); };
       if (!p) { set(0); return; }
       var base = typeof p.count === 'number' ? Promise.resolve(p.count) : loadForData(idx, p).then(function (l) { return visible(l).length; });
       Promise.all([base, loadNativeList()]).then(function (r) {
@@ -804,10 +804,20 @@
     INLINE = window.LP_REVIEW_INLINE || INLINE;
     var hosts = document.querySelectorAll('.lp-review,#lp-review');
     var hasCounts = document.querySelector('.snap_review_count[snap_item_id], [data-lp-count]');
-    if (!hosts.length && !hasCounts) return;
+    if (!hosts.length && !hasCounts && !document.querySelector('[class*="xans-product"]')) return;
     injectCSS();
     loadIndex().then(function (idx) {
       renderListCounts(idx);
+      /* 상품 목록이 늦게 그려지는 화면(메인 슬라이드 등) 대응 */
+      if (window.MutationObserver && !window.__lprObs) {
+        var tm = null;
+        window.__lprObs = new MutationObserver(function () {
+          if (tm) return;
+          tm = setTimeout(function () { tm = null; if (document.querySelector('.snap_review_count[snap_item_id]')) renderListCounts(idx, true); }, 300);
+        });
+        window.__lprObs.observe(document.body, { childList: true, subtree: true });
+      }
+      window.addEventListener('load', function () { renderListCounts(idx, true); });
       [].forEach.call(hosts, function (h) {
         var type = h.getAttribute('data-type') || 'product';
         var fn = { badge: renderBadge, count: renderCount, product: renderProduct, best: renderBest, board: renderBoard }[type];
@@ -821,7 +831,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.0' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.1' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
