@@ -251,6 +251,7 @@
     var c = BRAND;
     var css = '' +
       '.lpr,.lpr *,.lpr-modal,.lpr-modal *{box-sizing:border-box}' +
+      '[data-lp-count]+[data-lp-count]{display:none!important}' +
       '.lpr{--lpr-c:' + c + ';--lpr-line:#e8e8e8;--lpr-sub:#8a8a8a;--lpr-txt:#222;color:var(--lpr-txt);font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;text-align:left}' +
       '.lpr button{font-family:inherit;cursor:pointer}' +
       '.lpr img{max-width:none}' +
@@ -684,13 +685,28 @@
     return null;
   }
   function renderListCounts(idx, onlyNew) {
-    var els = document.querySelectorAll(onlyNew ? '.snap_review_count[snap_item_id]' : '.snap_review_count[snap_item_id], [data-lp-count]');
+    /* 스냅리뷰 숫자 칸(snap_item_id)은 건드리지 않고 숨긴 뒤, 바로 옆에 우리 숫자 칸을 한 번만 만든다.
+       (스냅 스크립트가 칸을 다시 만들어도 중복되지 않음) */
+    [].forEach.call(document.querySelectorAll('.snap_review_count[snap_item_id]:not([data-lpr-done])'), function (sn) {
+      var no = sn.getAttribute('snap_item_id');
+      sn.setAttribute('data-lpr-done', '1');
+      sn.style.display = 'none';
+      var par = sn.parentNode;
+      if (par && !par.querySelector('[data-lp-count="' + no + '"]')) {
+        var mine = document.createElement('span');
+        mine.setAttribute('data-lp-count', no);
+        mine.className = 'lpr-count';
+        sn.parentNode.insertBefore(mine, sn.nextSibling);
+      }
+    });
+    if (onlyNew === 'mark') return;
+    var els = document.querySelectorAll('[data-lp-count]:not([data-lpr-set])');
     if (!els.length) return;
     var need = {};
-    [].forEach.call(els, function (e) { var no = e.getAttribute('data-lp-count') || e.getAttribute('snap_item_id'); if (no) (need[no] = need[no] || []).push(e); });
+    [].forEach.call(els, function (e) { var no = e.getAttribute('data-lp-count'); if (no) (need[no] = need[no] || []).push(e); });
     Object.keys(need).forEach(function (no) {
       var p = productByNo(idx, no);
-      var set = function (n) { need[no].forEach(function (e) { e.classList.remove('snap_review_count', 'noset'); e.removeAttribute('snap_item_id'); e.setAttribute('data-lp-count', no); if (e.textContent !== fmtNum(n)) e.textContent = fmtNum(n); }); };
+      var set = function (n) { need[no].forEach(function (e) { e.setAttribute('data-lpr-set', '1'); if (e.textContent !== fmtNum(n)) e.textContent = fmtNum(n); }); };
       if (!p) { set(0); return; }
       var base = typeof p.count === 'number' ? Promise.resolve(p.count) : loadForData(idx, p).then(function (l) { return visible(l).length; });
       Promise.all([base, loadNativeList()]).then(function (r) {
@@ -813,11 +829,11 @@
         var tm = null;
         window.__lprObs = new MutationObserver(function () {
           if (tm) return;
-          tm = setTimeout(function () { tm = null; if (document.querySelector('.snap_review_count[snap_item_id]')) renderListCounts(idx, true); }, 300);
+          tm = setTimeout(function () { tm = null; if (document.querySelector('.snap_review_count[snap_item_id]:not([data-lpr-done]), [data-lp-count]:not([data-lpr-set])')) renderListCounts(idx); }, 300);
         });
         window.__lprObs.observe(document.body, { childList: true, subtree: true });
       }
-      window.addEventListener('load', function () { renderListCounts(idx, true); });
+      window.addEventListener('load', function () { renderListCounts(idx); });
       [].forEach.call(hosts, function (h) {
         var type = h.getAttribute('data-type') || 'product';
         var fn = { badge: renderBadge, count: renderCount, product: renderProduct, best: renderBest, board: renderBoard }[type];
@@ -831,7 +847,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.1' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.2' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
