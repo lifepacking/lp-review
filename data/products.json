@@ -1,4 +1,33 @@
 {
- "updated": 1796083673867,
- "products": []
+ "updated": 1796084714652,
+ "products": [
+  {
+   "id": "ca8860",
+   "name": "라이프패킹 4세대 SUV형 롤레이터 CA8860",
+   "cafe24No": [
+    "71"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "CA8860"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%9D%BC%EC%9D%B4%ED%94%84%ED%8C%A8%ED%82%B9-4%EC%84%B8%EB%8C%80-suv%ED%98%95-%EB%A1%A4%EB%A0%88%EC%9D%B4%ED%84%B0-ca8860-lm/71/category/44/display/1/"
+  },
+  {
+   "id": "ovelo1957",
+   "name": "라이프패킹 프리미엄 롤레이터 OVELO1957",
+   "cafe24No": [
+    "112"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "OVELO1957",
+    "OVELO",
+    "오벨로"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%9D%BC%EC%9D%B4%ED%94%84%ED%8C%A8%ED%82%B9-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84-%EB%A1%A4%EB%A0%88%EC%9D%B4%ED%84%B0-ovelo1957/112/category/44/display/1/"
+  }
+ ]
 }
