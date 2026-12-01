@@ -252,6 +252,8 @@
     var css = '' +
       '.lpr,.lpr *,.lpr-modal,.lpr-modal *{box-sizing:border-box}' +
       '[data-lp-count]+[data-lp-count]{display:none!important}' +
+      '.snap_review_count[data-lpr-done],.snap_review_count[data-lpr-done]+.snap_review_count{display:none!important}' +
+      '.lpr-count{margin-left:3px}' +
       '.lpr{--lpr-c:' + c + ';--lpr-line:#e8e8e8;--lpr-sub:#8a8a8a;--lpr-txt:#222;color:var(--lpr-txt);font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;text-align:left}' +
       '.lpr button{font-family:inherit;cursor:pointer}' +
       '.lpr img{max-width:none}' +
@@ -847,7 +849,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.2' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.3' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
