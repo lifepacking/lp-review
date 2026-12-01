@@ -1,5 +1,5 @@
 {
- "updated": 1796089539207,
+ "updated": 1796089688557,
  "products": [
   {
    "id": "ca8860",
@@ -200,6 +200,97 @@
    ],
    "thumb": "",
    "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-m300/81/category/29/display/1/"
+  },
+  {
+   "id": "kcs317",
+   "name": "실버카 KCS317",
+   "cafe24No": [
+    "89"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "KCS317"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-kcs317/89/category/29/display/1/"
+  },
+  {
+   "id": "kcs303",
+   "name": "실버카 KCS303",
+   "cafe24No": [
+    "86"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "KCS303"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%B3%B4%ED%96%89%EB%B3%B4%EC%A1%B0%EA%B8%B0-%EC%8B%A4%EB%B2%84%EC%B9%B4-kcs303/86/category/29/display/1/"
+  },
+  {
+   "id": "msw100",
+   "name": "워커 워킹프레임 MSW100",
+   "cafe24No": [
+    "77"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "MSW100"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EC%9B%8C%EC%BB%A4-%EC%9B%8C%ED%82%B9%ED%94%84%EB%A0%88%EC%9E%84-msw100/77/category/29/display/1/"
+  },
+  {
+   "id": "msw200",
+   "name": "워커 워킹프레임 MSW200",
+   "cafe24No": [
+    "124"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "MSW200"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EC%9B%8C%EC%BB%A4-%EC%9B%8C%ED%82%B9%ED%94%84%EB%A0%88%EC%9E%84-msw200/124/category/29/display/1/"
+  },
+  {
+   "id": "kcs202",
+   "name": "노인워커 1단 워커 KCS202",
+   "cafe24No": [
+    "29"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "KCS202"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EC%9B%8C%EC%BB%A4-1%EB%8B%A8-%EC%9B%8C%EC%BB%A4-kcs202/95/category/29/display/1/"
+  },
+  {
+   "id": "kcs211",
+   "name": "노인워커 2단 워커 KCS211",
+   "cafe24No": [
+    "123"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "KCS211"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EB%85%B8%EC%9D%B8%EC%9B%8C%EC%BB%A4-2%EB%8B%A8-%EC%9B%8C%EC%BB%A4-kcs211/123/category/29/display/1/"
+  },
+  {
+   "id": "st100",
+   "name": "접이식지팡이 7종",
+   "cafe24No": [
+    "29"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "ST100"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EC%A0%91%EC%9D%B4%EC%8B%9D%EC%A7%80%ED%8C%A1%EC%9D%B4-7%EC%A2%85/96/category/29/display/1/"
   }
  ]
 }
