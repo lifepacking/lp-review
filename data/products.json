@@ -1,5 +1,5 @@
 {
- "updated": 1796089688557,
+ "updated": 1796091037326,
  "products": [
   {
    "id": "ca8860",
@@ -291,6 +291,19 @@
    ],
    "thumb": "",
    "url": "https://lifepacking.co.kr/product/%EC%A0%91%EC%9D%B4%EC%8B%9D%EC%A7%80%ED%8C%A1%EC%9D%B4-7%EC%A2%85/96/category/29/display/1/"
+  },
+  {
+   "id": "wb003",
+   "name": "워킹테이블 U자형 어깨보행차",
+   "cafe24No": [
+    "76"
+   ],
+   "naverNo": [],
+   "keywords": [
+    "WB003"
+   ],
+   "thumb": "",
+   "url": "https://lifepacking.co.kr/product/%EC%9B%8C%ED%82%B9%ED%85%8C%EC%9D%B4%EB%B8%94-u%EC%9E%90%ED%98%95-%EC%96%B4%EA%B9%A8%EB%B3%B4%ED%96%89%EC%B0%A8/76/category/29/display/1/"
   }
  ]
 }
