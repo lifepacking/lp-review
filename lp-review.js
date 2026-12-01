@@ -69,6 +69,18 @@
     if (INLINE) return Promise.resolve(((INLINE.reviews || {})[pid] || []).slice());
     return getJSON('reviews/' + pid + '.json', idx.updated || 0).then(function (d) { return d || []; });
   }
+  function loadFor(idx, p) {
+    var ids = [p.id].concat(p.include || []);
+    var byId = {};
+    (idx.products || []).forEach(function (x) { byId[x.id] = x; });
+    return Promise.all(ids.map(function (id) {
+      return loadReviews(idx, id).then(function (l) {
+        if (id === p.id) return l;
+        var g = byId[id];
+        return l.map(function (r) { var c = {}; for (var k in r) c[k] = r[k]; c.__group = g ? g.name : ''; return c; });
+      });
+    })).then(function (ls) { return [].concat.apply([], ls); });
+  }
   function visible(list) {
     return list.filter(function (r) { return !r.hidden; });
   }
@@ -320,7 +332,7 @@
         }).join('') + '</div></div>';
     }
     html += '<div class="lpr-minfo"><div class="lpr-mhead">' + stars(r.rating) + (r.best ? ' <span class="lpr-tag">BEST</span>' : '') + '</div>' +
-      '<div class="lpr-mmeta">' + esc(r.author || '구매자') + ' · ' + fmtDate(r.date) + (r.option ? '<br>옵션: ' + esc(r.option) : '') + '</div>' +
+      '<div class="lpr-mmeta">' + esc(r.author || '구매자') + ' · ' + fmtDate(r.date) + (r.__group ? '<br>' + esc(r.__group) + ' 구매 고객 리뷰' : '') + (r.option ? '<br>옵션: ' + esc(r.option) : '') + '</div>' +
       '<div class="lpr-mtext">' + esc(r.content) + '</div>' +
       (product ? '<a class="lpr-mprod"' + (product.url ? ' href="' + esc(product.url) + '"' : '') + '>' +
         (product.thumb ? '<img referrerpolicy="no-referrer" src="' + esc(img(product.thumb)) + '" alt="">' : '') + '<p>' + esc(product.name) + '</p></a>' : '') +
@@ -429,6 +441,7 @@
     h += '<div class="lpr-item-main">' +
       (withProduct && product ? '<div class="lpr-pname">' + esc(product.name) + '</div>' : '') +
       '<div class="lpr-item-head">' + stars(r.rating) + (r.best ? '<span class="lpr-tag">BEST</span>' : '') + '</div>' +
+      (r.__group ? '<div class="lpr-opt">' + esc(r.__group) + ' 구매 고객 리뷰</div>' : '') +
       (r.option ? '<div class="lpr-opt">옵션: ' + esc(r.option) + '</div>' : '') +
       '<div class="lpr-text' + (long ? ' clamp' : '') + '">' + esc(r.content) + '</div>' +
       (long ? '<button class="lpr-readmore">더보기</button>' : '');
@@ -460,7 +473,7 @@
   function renderBadge(host, idx) {
     var p = findProduct(idx, host);
     if (!p) { host.innerHTML = ''; return Promise.resolve(); }
-    return loadReviews(idx, p.id).then(function (list) {
+    return loadFor(idx, p).then(function (list) {
       var st = stats(visible(list));
       if (!st.count) { host.innerHTML = ''; return; }
       host.innerHTML = '<a class="lpr-badge" role="button">' + stars(st.avg) + '<b>' + st.avg.toFixed(1) + '</b><i>|</i><u>리뷰 ' + fmtNum(st.count) + '</u></a>';
@@ -475,14 +488,14 @@
   function renderCount(host, idx) {
     var p = findProduct(idx, host);
     if (!p) { host.textContent = '0'; return Promise.resolve(); }
-    return loadReviews(idx, p.id).then(function (list) { host.textContent = fmtNum(visible(list).length); });
+    return loadFor(idx, p).then(function (list) { host.textContent = fmtNum(visible(list).length); });
   }
   function renderProduct(host, idx) {
     var p = findProduct(idx, host);
     host.classList.add('lpr');
     if (!p) { host.innerHTML = ''; return Promise.resolve(); }
     host.innerHTML = '<div class="lpr-loading">리뷰를 불러오는 중…</div>';
-    return loadReviews(idx, p.id).then(function (raw) {
+    return loadFor(idx, p).then(function (raw) {
       var all = visible(raw);
       var st = stats(all);
       var productOf = function () { return null; };
@@ -661,7 +674,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.0.0' };
+  window.LPReview = { __loaded: true, init: init, version: '1.1.0' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
