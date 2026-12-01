@@ -21,6 +21,8 @@
   var BRAND = (SCRIPT && SCRIPT.getAttribute('data-color')) || '#FF681D';
   var PER_PAGE_PRODUCT = 10;
   var PER_PAGE_BOARD = 20;
+  var NATIVE_BOARD = (SCRIPT && SCRIPT.getAttribute('data-native-board')) || '4';
+  if (NATIVE_BOARD === 'off' || INLINE) NATIVE_BOARD = '';
 
   /* ---------------- 유틸 ---------------- */
   function esc(s) {
@@ -38,6 +40,7 @@
   function img(path) {
     if (!path) return '';
     if (/^(https?:)?\/\//.test(path) || /^data:/.test(path)) return path;
+    if (path.charAt(0) === '/') return path;
     if (INLINE && INLINE.images && INLINE.images[path]) return INLINE.images[path];
     return BASE + path;
   }
@@ -70,7 +73,89 @@
     if (INLINE) return Promise.resolve(((INLINE.reviews || {})[pid] || []).slice());
     return getJSON('reviews/' + pid + '.json', idx.updated || 0).then(function (d) { return d || []; });
   }
+  /* 자사몰(카페24 게시판)에 고객이 직접 쓴 리뷰 */
+  var nativeP = null;
+  function textWithBreaks(node) {
+    if (!node) return '';
+    var c = node.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('br'), function (b) { b.replaceWith('\n'); });
+    [].forEach.call(c.querySelectorAll('p,div,li'), function (b) { b.append('\n'); });
+    return c.textContent.replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function loadNative() {
+    if (nativeP) return nativeP;
+    if (!NATIVE_BOARD) return (nativeP = Promise.resolve([]));
+    var KEY = 'lpr-native-' + NATIVE_BOARD;
+    try {
+      var c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (c && Date.now() - c.t < 600000) return (nativeP = Promise.resolve(c.d));
+    } catch (e) { }
+    function parse(h) { return new DOMParser().parseFromString(h, 'text/html'); }
+    function getList(page, acc) {
+      return fetch('/board/product/list.html?board_no=' + NATIVE_BOARD + '&page=' + page, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+          var d = parse(h), found = 0;
+          [].forEach.call(d.querySelectorAll('.xans-record-'), function (row) {
+            var a = row.querySelector('a[href*="/article/"]'); if (!a) return;
+            var pa = row.querySelector('a[href*="/product/"]');
+            var pm = pa && (pa.getAttribute('href').match(/\/product\/[^\/]+\/(\d+)/) || pa.getAttribute('href').match(/product_no=(\d+)/));
+            var star = row.querySelector('img[src*="star-rating"]');
+            var sm = star && star.getAttribute('src').match(/rating(\d)/);
+            var href = a.getAttribute('href');
+            if (acc.some(function (x) { return x.href === href; })) return;
+            found++;
+            acc.push({ href: href, no: pm ? pm[1] : '', rating: sm ? +sm[1] : 5 });
+          });
+          if (found && page < 10) return getList(page + 1, acc);
+          return acc;
+        });
+    }
+    nativeP = getList(1, []).then(function (rows) {
+      var out = [], q = rows.slice(0, 80);
+      function worker() {
+        var row = q.shift(); if (!row) return Promise.resolve();
+        return fetch(row.href, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+          var d = parse(h), m = d.querySelector('.xans-board-read') || d;
+          var body = m.querySelector('.fr-view') || m.querySelector('.detail');
+          var detail = m.querySelector('.detail') || body;
+          var photos = [];
+          if (detail) [].forEach.call(detail.querySelectorAll('img'), function (im) {
+            var src = im.getAttribute('src') || '';
+            if (src && !/icon|\.svg|ico_/i.test(src) && photos.indexOf(src) < 0) photos.push(src);
+          });
+          var name = m.querySelector('.name');
+          var dt = m.querySelector('.txtNum');
+          var idm = row.href.match(/\/(\d+)\/?(?:[?#]|$)/);
+          out.push({ cafe24No: row.no, r: {
+            id: 'm' + (idm ? idm[1] : out.length), rating: row.rating, content: textWithBreaks(body).replace(/\s*\(\d{4}-\d{2}-\d{2}[^)]*에 등록된[^)]*\)\s*$/, ''),
+            author: name ? name.textContent.replace(/\(ip:[^)]*\)/, '').trim() : '구매자',
+            date: dt ? dt.textContent.trim().slice(0, 10) : '', option: '', photos: photos, source: 'mall'
+          } });
+        }).catch(function () { }).then(worker);
+      }
+      return Promise.all([worker(), worker(), worker(), worker()]).then(function () {
+        try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: out })); } catch (e) { }
+        return out;
+      });
+    }).catch(function () { return []; });
+    return nativeP;
+  }
+  function nativeFor(p, list) {
+    var nos = (p.cafe24No || []).map(String);
+    return list.filter(function (x) { return x.cafe24No && nos.indexOf(String(x.cafe24No)) > -1 && x.r.content; })
+      .map(function (x) { return x.r; });
+  }
+  function writeUrl(p) {
+    if (!NATIVE_BOARD) return '';
+    var no = p && (p.cafe24No || [])[0];
+    return '/board/product/write.html?board_no=' + NATIVE_BOARD + (no ? '&product_no=' + no : '');
+  }
   function loadFor(idx, p) {
+    return Promise.all([loadForData(idx, p), loadNative()]).then(function (res) {
+      return res[0].concat(nativeFor(p, res[1]));
+    });
+  }
+  function loadForData(idx, p) {
     var ids = [p.id].concat(p.include || []);
     var byId = {};
     (idx.products || []).forEach(function (x) { byId[x.id] = x; });
@@ -166,6 +251,8 @@
       '.lpr-h{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:0 0 14px;display:flex;align-items:baseline;gap:8px}' +
       '.lpr-h small{font-size:13px;font-weight:400;color:var(--lpr-sub)}' +
       '.lpr-sec{margin:0 0 36px}' +
+      '.lpr-write{margin-left:auto;align-self:center;display:inline-flex;align-items:center;height:36px;padding:0 18px;background:var(--lpr-c);color:#fff!important;font-size:13px;font-weight:700;border-radius:4px;text-decoration:none!important;letter-spacing:0}' +
+      '.lpr-write:hover{filter:brightness(.95)}' +
       /* 캐러셀 */
       '.lpr-car{position:relative}' +
       '.lpr-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px}' +
@@ -514,7 +601,8 @@
       photoReviews = sortList(photoReviews, 'recommend');
       var thumbs = [];
       photoReviews.forEach(function (r) { r.photos.forEach(function (ph, k) { thumbs.push({ r: r, k: k, p: ph }); }); });
-      var head = el('<h3 class="lpr-h">리뷰 <small>' + fmtNum(st.count) + '개</small></h3>');
+      var wu = writeUrl(p);
+      var head = el('<h3 class="lpr-h">리뷰 <small>' + fmtNum(st.count) + '개</small>' + (wu ? '<a class="lpr-write" href="' + esc(wu) + '">리뷰 쓰기</a>' : '') + '</h3>');
       host.appendChild(head);
       var sum = el('<div class="lpr-summary"></div>');
       var bars = '';
@@ -600,7 +688,9 @@
     host.classList.add('lpr');
     host.innerHTML = '<div class="lpr-loading">리뷰를 불러오는 중…</div>';
     var products = (idx.products || []).filter(function (p) { return !p.hideOnBoard; });
-    return Promise.all(products.map(function (p) { return loadReviews(idx, p.id); })).then(function (lists) {
+    return Promise.all(products.map(function (p) { return loadReviews(idx, p.id); }).concat([loadNative()])).then(function (lists) {
+      var nat = lists.pop();
+      products.forEach(function (p, i) { lists[i] = lists[i].concat(nativeFor(p, nat)); });
       var byId = {}, pstats = {}, all = [];
       products.forEach(function (p, i) {
         byId[p.id] = p;
@@ -617,7 +707,8 @@
         sec.appendChild(carousel(best, productOf, true, pstats));
         host.appendChild(sec);
       }
-      var tabs = el('<div class="lpr-tabs"><button data-tab="photo">포토리뷰 타입</button><button data-tab="list">일반리뷰 타입</button></div>');
+      var wu = writeUrl(null);
+      var tabs = el('<div class="lpr-tabs"><button data-tab="photo">포토리뷰 타입</button><button data-tab="list">일반리뷰 타입</button>' + (wu ? '<a class="lpr-write" href="' + esc(wu) + '" style="margin:auto 0 8px auto">리뷰 쓰기</a>' : '') + '</div>');
       host.appendChild(tabs);
       var bar = el('<div class="lpr-boardbar"><div class="lpr-total"></div><div class="lpr-filters">' +
         '<label class="lpr-chk"><input type="checkbox" class="lpr-f-photo">포토리뷰만</label>' +
@@ -661,7 +752,7 @@
         if (scroll) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       tabs.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return; state.tab = b.getAttribute('data-tab'); state.page = 1; draw();
+        var b = e.target.closest('button[data-tab]'); if (!b) return; state.tab = b.getAttribute('data-tab'); state.page = 1; draw();
       });
       bar.addEventListener('change', function (e) {
         var t = e.target;
@@ -694,7 +785,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.2.0' };
+  window.LPReview = { __loaded: true, init: init, version: '1.3.0' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
