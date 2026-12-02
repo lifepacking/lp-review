@@ -169,6 +169,7 @@
     });
   }
   function loadForData(idx, p) {
+    if (p.virtual) return Promise.resolve([]);
     var ids = [p.id].concat(p.include || []);
     var byId = {};
     (idx.products || []).forEach(function (x) { byId[x.id] = x; });
@@ -206,7 +207,10 @@
         if ((list[j].cafe24No || []).map(String).indexOf(no) > -1) return list[j];
       }
     }
-    return INLINE && list[0] ? list[0] : null;
+    if (INLINE && list[0]) return list[0];
+    /* 관리자 도구에 등록 안 된 상품(부품 등)도 자사몰 리뷰는 보여줌 */
+    if (no && !INLINE) return { id: '__c' + no, name: '', cafe24No: [no], virtual: true };
+    return null;
   }
   function stats(list) {
     var dist = [0, 0, 0, 0, 0, 0], sum = 0;
@@ -269,6 +273,8 @@
       '.lpr-sec{margin:0 0 36px}' +
       '.lpr-write{margin-left:auto;align-self:center;display:inline-flex;align-items:center;height:36px;padding:0 18px;background:var(--lpr-c);color:#fff!important;font-size:13px;font-weight:700;border-radius:4px;text-decoration:none!important;letter-spacing:0}' +
       '.lpr-write:hover{filter:brightness(.95)}' +
+      '.lpr-emptybox{border:1px solid var(--lpr-line);border-top:2px solid #222;padding:40px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}' +
+      '.lpr-emptybox b{font-size:16px}.lpr-emptybox span{font-size:13px;color:var(--lpr-sub)}.lpr-emptybox .lpr-write{margin:10px 0 0}' +
       /* 캐러셀 */
       '.lpr-car{position:relative}' +
       '.lpr-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px}' +
@@ -606,6 +612,12 @@
       var state = { sort: 'recent', photo: false, rating: 0, page: 1 };
       host.innerHTML = '';
 
+      if (!all.length) {
+        var wu0 = writeUrl(p);
+        host.appendChild(el('<div class="lpr-emptybox"><b>아직 등록된 리뷰가 없어요</b><span>구매하신 고객님의 첫 리뷰를 기다리고 있어요.</span>' +
+          (wu0 ? '<a class="lpr-write" href="' + esc(wu0) + '">리뷰 쓰기</a>' : '') + '</div>'));
+        return;
+      }
       var best = bestList(all);
       if (best.length) {
         var sec = el('<div class="lpr-sec"><h3 class="lpr-h">BEST REVIEW <small>고객님들의 소중한 리뷰</small></h3></div>');
@@ -853,7 +865,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.4' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.5' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
