@@ -713,6 +713,16 @@
         sn.parentNode.insertBefore(mine, sn.nextSibling);
       }
     });
+    /* 카페24 기본 상품목록의 '리뷰 : N' 항목(li.review_cnt) — 숫자 칸을 우리 숫자로 교체 */
+    [].forEach.call(document.querySelectorAll('li.review_cnt:not([data-lpr-done])'), function (li) {
+      var box = li.closest ? li.closest('[id^="anchorBoxId_"]') : null;
+      var m = box && box.id.match(/anchorBoxId_(\d+)/);
+      if (!m) return;
+      li.setAttribute('data-lpr-done', '1');
+      var sp = li.querySelectorAll('span'); var num = sp[sp.length - 1];
+      if (!num || num.closest('strong')) return;
+      num.setAttribute('data-lp-count', m[1]);
+    });
     if (onlyNew === 'mark') return;
     var els = document.querySelectorAll('[data-lp-count]:not([data-lpr-set])');
     if (!els.length) return;
@@ -721,7 +731,7 @@
     Object.keys(need).forEach(function (no) {
       var p = productByNo(idx, no);
       var set = function (n) { need[no].forEach(function (e) { e.setAttribute('data-lpr-set', '1'); if (e.textContent !== fmtNum(n)) e.textContent = fmtNum(n); }); };
-      if (!p) { set(0); return; }
+      if (!p) p = { cafe24No: [no], count: 0 };
       var base = typeof p.count === 'number' ? Promise.resolve(p.count) : loadForData(idx, p).then(function (l) { return visible(l).length; });
       Promise.all([base, loadNativeList()]).then(function (r) {
         var nos = (p.cafe24No || []).map(String);
@@ -847,7 +857,7 @@
         var tm = null;
         window.__lprObs = new MutationObserver(function () {
           if (tm) return;
-          tm = setTimeout(function () { tm = null; if (document.querySelector('.snap_review_count[snap_item_id]:not([data-lpr-done]), [data-lp-count]:not([data-lpr-set])')) renderListCounts(idx); }, 300);
+          tm = setTimeout(function () { tm = null; if (document.querySelector('.snap_review_count[snap_item_id]:not([data-lpr-done]), [data-lp-count]:not([data-lpr-set]), li.review_cnt:not([data-lpr-done])')) renderListCounts(idx); }, 300);
         });
         window.__lprObs.observe(document.body, { childList: true, subtree: true });
       }
@@ -865,7 +875,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.5' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.6' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
