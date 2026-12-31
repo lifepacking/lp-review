@@ -258,6 +258,7 @@
       '[data-lp-count]+[data-lp-count]{display:none!important}' +
       '.snap_review_count[data-lpr-done],.snap_review_count[data-lpr-done]+.snap_review_count{display:none!important}' +
       '.lpr-count{margin-left:3px}' +
+      '.jsReviewCount{display:none!important}' +
       '.lpr{--lpr-c:' + c + ';--lpr-line:#e8e8e8;--lpr-sub:#8a8a8a;--lpr-txt:#222;color:var(--lpr-txt);font-size:14px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;text-align:left}' +
       '.lpr button{font-family:inherit;cursor:pointer}' +
       '.lpr img{max-width:none}' +
@@ -600,7 +601,17 @@
     if (!p) { host.textContent = '0'; return Promise.resolve(); }
     return loadFor(idx, p).then(function (list) { host.textContent = fmtNum(visible(list).length); });
   }
+  function moveIntoReviewTab(host) {
+    /* 스킨 기본 '리뷰' 탭(#prd-review)의 카페24 자체 요약(리뷰 개수 등)을 숨기고 우리 위젯을 그 자리로 옮긴다 */
+    var tab = document.getElementById('prd-review');
+    if (INLINE || !tab || tab.contains(host)) return;
+    [].forEach.call(tab.children, function (c) {
+      if (!/section-title/.test(c.className || '')) c.style.display = 'none';
+    });
+    tab.appendChild(host);
+  }
   function renderProduct(host, idx) {
+    moveIntoReviewTab(host);
     var p = findProduct(idx, host);
     host.classList.add('lpr');
     if (!p) { host.innerHTML = ''; return Promise.resolve(); }
@@ -875,7 +886,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.6' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.7' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
