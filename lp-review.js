@@ -19,7 +19,7 @@
     (SCRIPT && SCRIPT.getAttribute('data-base')) ||
     (SCRIPT && SCRIPT.src ? SCRIPT.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, '') + 'data/' : 'data/');
   var BRAND = (SCRIPT && SCRIPT.getAttribute('data-color')) || '#FF681D';
-  var PER_PAGE_PRODUCT = 10;
+  var PER_PAGE_PRODUCT = 5;
   var PER_PAGE_BOARD = 20;
   var NATIVE_BOARD = (SCRIPT && SCRIPT.getAttribute('data-native-board')) || '4';
   if (NATIVE_BOARD === 'off' || INLINE) NATIVE_BOARD = '';
@@ -886,7 +886,7 @@
     }).catch(function (err) { if (window.console) console.warn('[LP Review]', err); });
   }
 
-  window.LPReview = { __loaded: true, init: init, version: '1.4.7' };
+  window.LPReview = { __loaded: true, init: init, version: '1.4.8' };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
